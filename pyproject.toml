@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-project-1"
+version = "0.1.0"
+description = "A Python-based Retrieval-Augmented Generation project"
+requires-python = ">=3.12"
+
+dependencies = [
+    "chromadb",
+    "elevenlabs",
+    "fastembed",
+    "langchain",
+    "langchain-community",
+    "langchain-ollama",
+    "langchain-text-splitters",
+    "ollama",
+    "pdfplumber",
+    "sentence-transformers",
+    "unstructured",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
